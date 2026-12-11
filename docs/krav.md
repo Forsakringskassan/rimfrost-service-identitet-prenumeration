@@ -41,16 +41,17 @@ sitt utfall, avsluta OUL-uppgiften, uppdatera Mimer och skicka svar tillbaka til
 
 ### IDPREN-FR-03 — Testendpoint för manuell eventtrigger
 
-- **IDPREN-FR-03.1** Servicen ska exponera `POST /test/identitet-uppdaterad` för manuell
+- **IDPREN-FR-03.1** Servicen ska exponera `POST /test/identitet-data-changed` för manuell
   testning och demos i Kubernetes-miljö. Endpointen definieras i
-  `rimfrost-service-identitet-prenumeration-test-openapi` och accepterar ett `TriggerRequest`
-  med fälten `idtyp` (string) och `idvarde` (string).
+  `rimfrost-service-identitet-prenumeration-test-openapi` (0.1.0) och accepterar ett
+  `TriggerRequest` med det obligatoriska fältet `individ` av typen `Idtyp` (`typId` och `varde`,
+  båda strängar), t.ex. `{"individ":{"typId":"…","varde":"…"}}`.
 - **IDPREN-FR-03.2** Vid anrop ska servicen söka upp alla aktiva prenumerationer där någon av
-  `identiteter` matchar den givna kombinationen (`typId` == `idtyp` och `varde` == `idvarde`)
-  och publicera ett `IdentitetUppdateradEvent` på respektive prenumerants `replyTo`-topic.
+  `identiteter` matchar den givna individen (samma `typId` och `varde`) och publicera ett
+  `IdentitetUppdateradEvent` på respektive prenumerants `replyTo`-topic.
   Returnerar HTTP 204 oavsett om några prenumerationer matchades.
-- **IDPREN-FR-03.3** Om `idtyp` eller `idvarde` saknas i anropet ska HTTP 400 returneras.
-
+- **IDPREN-FR-03.3** Om `individ`, `individ.typId` eller `individ.varde` saknas i anropet ska
+  HTTP 400 returneras.
 
 ---
 
