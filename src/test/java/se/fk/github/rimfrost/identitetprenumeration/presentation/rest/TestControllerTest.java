@@ -7,6 +7,8 @@ import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mockito;
 import se.fk.github.rimfrost.identitetprenumeration.application.IdentitetUppdateradService;
 
@@ -24,7 +26,7 @@ class TestControllerTest
    {
       given()
             .contentType(ContentType.JSON)
-            .body("{\"idtyp\":\"TYP\",\"idvarde\":\"123\"}")
+            .body("{\"individ\":{\"typId\":\"TYP\",\"varde\":\"123\"}}")
             .when()
             .post("/test/identitet-data-changed")
             .then()
@@ -33,29 +35,25 @@ class TestControllerTest
       Mockito.verify(identitetUppdateradService).triggerIdentitetUppdaterad("TYP", "123");
    }
 
-   @Test
-   @DisplayName("IDPREN-FR-03.3: POST /test/identitet-data-changed returns 400 when idtyp is missing")
-   void trigger_returns_400_when_idtyp_missing()
+   @ParameterizedTest(name = "{0}")
+   @DisplayName("IDPREN-FR-03.3: POST /test/identitet-data-changed returns 400 when individ, typId or varde is missing")
+   @CsvSource(delimiter = '|', value =
+   {
+         "individ missing | {}",
+         "typId missing | {\"individ\":{\"varde\":\"123\"}}",
+         "varde missing | {\"individ\":{\"typId\":\"TYP\"}}",
+         "old flat idtyp/idvarde format | {\"idtyp\":\"TYP\",\"idvarde\":\"123\"}"
+   })
+   void trigger_returns_400_on_invalid_request(String description, String body)
    {
       given()
             .contentType(ContentType.JSON)
-            .body("{\"idvarde\":\"123\"}")
+            .body(body)
             .when()
             .post("/test/identitet-data-changed")
             .then()
             .statusCode(400);
-   }
 
-   @Test
-   @DisplayName("IDPREN-FR-03.3: POST /test/identitet-data-changed returns 400 when idvarde is missing")
-   void trigger_returns_400_when_idvarde_missing()
-   {
-      given()
-            .contentType(ContentType.JSON)
-            .body("{\"idtyp\":\"TYP\"}")
-            .when()
-            .post("/test/identitet-data-changed")
-            .then()
-            .statusCode(400);
+      Mockito.verifyNoInteractions(identitetUppdateradService);
    }
 }

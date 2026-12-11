@@ -20,13 +20,14 @@ public class TestController implements TestControllerApi
    IdentitetUppdateradService identitetUppdateradService;
 
    /**
-    * Triggers an IdentitetUppdateradEvent for the given idtyp/idvarde combination (FR-03).
+    * Triggers an IdentitetUppdateradEvent for the given individ (typId/varde) (FR-03).
     *
-    * @param triggerRequest the trigger request containing idtyp and idvarde
+    * @param triggerRequest the trigger request containing the individ as an Idtyp
     */
    @Override
    public void triggerIdentitetDataChanged(TriggerRequest triggerRequest)
    {
-      identitetUppdateradService.triggerIdentitetUppdaterad(triggerRequest.getIdtyp(), triggerRequest.getIdvarde());
+      var individ = triggerRequest.getIndivid();
+      identitetUppdateradService.triggerIdentitetUppdaterad(individ.getTypId(), individ.getVarde());
    }
 }
