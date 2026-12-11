@@ -39,12 +39,12 @@ class TestControllerTest
    @DisplayName("IDPREN-FR-03.3: POST /test/identitet-data-changed returns 400 when individ, typId or varde is missing")
    @CsvSource(delimiter = '|', value =
    {
-         "individ saknas            | {}",
-         "typId saknas              | {\"individ\":{\"varde\":\"123\"}}",
-         "varde saknas              | {\"individ\":{\"typId\":\"TYP\"}}",
-         "gammalt format idtyp/idvarde | {\"idtyp\":\"TYP\",\"idvarde\":\"123\"}"
+         "individ missing | {}",
+         "typId missing | {\"individ\":{\"varde\":\"123\"}}",
+         "varde missing | {\"individ\":{\"typId\":\"TYP\"}}",
+         "old flat idtyp/idvarde format | {\"idtyp\":\"TYP\",\"idvarde\":\"123\"}"
    })
-   void trigger_returns_400_on_invalid_request(String fall, String body)
+   void trigger_returns_400_on_invalid_request(String description, String body)
    {
       given()
             .contentType(ContentType.JSON)
