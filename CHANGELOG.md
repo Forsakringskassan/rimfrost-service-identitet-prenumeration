@@ -2,6 +2,22 @@
 
 Changelog of rimfrost-service-identitet-prenumeration.
 
+## 0.1.0 (2026-12-11)
+
+### Features
+
+-  read individ Idtyp in test endpoint, bump test-openapi to 0.1.0 (FKPOC-1609) ([92f26](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration/commit/92f26747f810669) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  address review comments (FKPOC-1609) ([5d4e7](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration/commit/5d4e7dc6ba56cee) LisaWedin_Ductus)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([dfa70](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration/commit/dfa70cdd36fc7ad) renovate[bot])  
+### Other changes
+
+
 ## 0.0.4 (2026-11-27)
 
 ### Bug Fixes
