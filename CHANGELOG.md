@@ -2,6 +2,15 @@
 
 Changelog of rimfrost-service-identitet-prenumeration.
 
+## 0.2.0 (2026-12-28)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([134a2](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration/commit/134a26a78fb5f15) Ulf Slunga)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([c3b68](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration/commit/c3b6832896f35ee) renovate[bot])  
 ## 0.1.0 (2026-12-11)
 
 ### Features
